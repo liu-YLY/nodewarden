@@ -2,7 +2,11 @@
 
 export interface KVNamespaceLike {
   get(key: string): Promise<string | null>;
-  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+  put(
+    key: string,
+    value: string,
+    options?: { expirationTtl?: number },
+  ): Promise<void>;
   delete(key: string): Promise<void>;
 }
 
@@ -46,7 +50,13 @@ export interface BackupSettings {
   destinations: BackupDestination[];
 }
 
-export type HealthKind = "ok" | "skipped" | "failed" | "stale" | "never";
+export type HealthKind =
+  | "ok"
+  | "pending"
+  | "skipped"
+  | "failed"
+  | "stale"
+  | "never";
 
 export type AlertLevel = "error" | "warning" | "ok";
 

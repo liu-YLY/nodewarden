@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "wrangler dev",
     "build": "esbuild src/index.ts --bundle --format=esm --target=es2022 --minify --outfile=dist/index.min.js",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "test": "esbuild test/watchdog.test.ts --bundle --platform=node --format=esm --outfile=dist/watchdog.test.mjs && node --test dist/watchdog.test.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
